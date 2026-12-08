@@ -114,7 +114,8 @@ button{cursor:pointer}
 .tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--line-2);border-radius:999px;padding:4px 11px;color:var(--ink-2);background:var(--surface)}
 .qt{margin:0;font-size:clamp(28px,3.6vw,48px);line-height:1.08;letter-spacing:-.035em;font-weight:400;text-wrap:balance;max-width:24ch}
 .hint{margin:14px 0 0;font:italic 400 22px/1.2 var(--hand);color:var(--green)}
-.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:clamp(26px,4.5vh,48px);max-width:860px}
+.qimg{margin-top:22px;max-width:860px;height:clamp(180px,30vh,300px);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line)}.qimg img{width:100%;height:100%;object-fit:cover;display:block}.qimg.sm{height:170px;max-width:420px;margin-top:14px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:clamp(20px,3.5vh,48px);max-width:860px}
 .opt{display:flex;align-items:center;gap:16px;text-align:left;background:var(--surface);border:1px solid var(--line-2);border-radius:16px;padding:18px 20px;min-height:76px;font-size:17.5px;font-weight:450;line-height:1.3;transition:border-color .2s,background .2s,color .2s,transform .15s,box-shadow .2s;box-shadow:0 1px 2px rgba(24,29,22,.04)}
 .opt .k{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;font-family:var(--mono);font-size:13px;color:var(--muted);transition:all .2s}
 .opt:hover{border-color:var(--ink-2);transform:translateY(-2px);box-shadow:var(--shadow)}
@@ -157,29 +158,24 @@ button{cursor:pointer}
 .bub.pop{animation:pop .45s cubic-bezier(.3,1.5,.5,1)}
 @keyframes pop{from{transform:scale(.85);opacity:0}}
 .av{width:190px;height:190px;display:block}
-.av .bob{animation:bob 3.2s ease-in-out infinite;transform-origin:100px 200px}
-@keyframes bob{50%{transform:translateY(3px) rotate(-1.2deg)}}
-.av .eyes{transform-origin:100px 108px;animation:blink 4.6s infinite}
-@keyframes blink{0%,93%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
-.av .iris{transition:transform .4s}
-.av .m{display:none}
-.av[data-s=idle] .m0,.av[data-s=think] .m0,.av[data-s=happy] .m1,.av[data-s=wow] .m2,.av[data-s=hurry] .m3,.av[data-s=sad] .m3{display:inline}
-.av .brl,.av .brr{transition:transform .35s}
-.av[data-s=think] .brl{transform:translateY(-4px)}
-.av[data-s=think] .iris{transform:translate(3px,-2px)}
-.av[data-s=hurry] .brl{transform:rotate(12deg);transform-origin:82px 95px}
-.av[data-s=hurry] .brr{transform:rotate(-12deg);transform-origin:118px 95px}
-.av[data-s=sad] .brl{transform:rotate(-10deg);transform-origin:82px 95px}
-.av[data-s=sad] .brr{transform:rotate(10deg);transform-origin:118px 95px}
-.av[data-s=wow] .brl,.av[data-s=wow] .brr{transform:translateY(-6px)}
-.av .sweat,.av .blush{opacity:0;transition:opacity .3s}
-.av[data-s=hurry] .sweat{opacity:1;animation:drip 1.4s ease-in infinite}
-@keyframes drip{from{transform:translateY(-4px)}to{transform:translateY(6px)}}
-.av[data-s=happy] .blush{opacity:.55}
-.av[data-s=happy] .bob{animation:hop .55s ease-in-out 2}
-@keyframes hop{50%{transform:translateY(-8px)}}
-.av[data-s=sad] .bob{animation:shake .4s ease-in-out 2}
-@keyframes shake{25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+.av .bob{position:relative;width:100%;height:100%;border-radius:50%;animation:bob 3.4s ease-in-out infinite;transform-origin:50% 100%}
+.av img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;border:5px solid var(--surface);box-shadow:0 18px 34px -18px rgba(24,29,22,.45);transition:filter .4s}
+.av .ring{position:absolute;inset:-6px;border-radius:50%;border:3px solid transparent;transition:border-color .3s}
+@keyframes bob{50%{transform:translateY(-4px) rotate(-1.5deg)}}
+.av[data-s=think] .bob{animation:tilt 1.4s ease-in-out}
+@keyframes tilt{40%{transform:rotate(-7deg)}70%{transform:rotate(4deg)}}
+.av[data-s=happy] .bob{animation:hop .5s ease-in-out 2}
+.av[data-s=happy] .ring{border-color:var(--ok)}
+@keyframes hop{50%{transform:translateY(-12px) scale(1.04)}}
+.av[data-s=sad] .bob{animation:shake .38s ease-in-out 3}
+.av[data-s=sad] .ring{border-color:var(--bad)}
+.av[data-s=sad] img{filter:grayscale(.6)}
+@keyframes shake{25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+.av[data-s=hurry] .bob{animation:jit .18s linear infinite}
+.av[data-s=hurry] .ring{border-color:var(--bad);animation:pulse 1s ease-in-out infinite}
+@keyframes jit{25%{transform:translate(1px,-1px)}75%{transform:translate(-1px,1px)}}
+@keyframes pulse{50%{opacity:.25}}
+.av[data-s=wow] .bob{animation:hop .3s ease-in-out 3}
 @media(max-width:860px){
   .qs{grid-template-columns:minmax(0,1fr);padding-top:84px}
   .qside{order:-1;flex-direction:row;justify-content:space-between;align-items:flex-end;gap:12px}
@@ -204,7 +200,7 @@ button{cursor:pointer}
 .dots{display:flex;gap:6px;flex-wrap:wrap;flex:1}
 .dots i{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--line-2);transition:all .4s}
 .dots i.cur{border-color:var(--ink);box-shadow:0 0 0 3px var(--pastel)}
-.dots i.y{background:var(--ok);border-color:var(--ok)}
+.dots i.r{background:var(--ink-2);border-color:var(--ink-2)}
 .dots i.n{background:var(--bad);border-color:var(--bad)}
 .sc{font-family:var(--mono);font-size:13px;color:var(--muted);white-space:nowrap}
 .sc b{font-size:26px;color:var(--ink);font-weight:500;letter-spacing:-.02em}
@@ -289,7 +285,7 @@ button{cursor:pointer}
 <script>
 {
 /* ================= dados ================= */
-const META=12, TEMPO=90;
+const META=13, TEMPO=90;
 const Q=[
  {t:'open',q:'Qual é a minha cor favorita?',show:'Branco, preto e cinza',rule:[/branc/,/pret/,/cinz/],min:3},
  {t:'open',q:'Cite 3 dos meus doces favoritos.',show:'Rabanada, Nutella, Kinder Bueno e açaí',note:'Valia acertar 3 dos 4.',rule:[/rabanad/,/nutel/,/kinder|bueno/,/acai/],min:3},
@@ -300,6 +296,8 @@ const Q=[
  {t:'mc',q:'Comecei a gostar muito de uma cor por causa da identidade visual que eu criei pro meu squad. Qual é?',o:['Laranja','Verde','Amarelo','Roxo'],a:0},
  {t:'mc',q:'Quantos filhos eu gostaria de ter?',o:['1','2','3','4'],a:1},
  {t:'open',q:'Pense como eu pensaria sobre mim: se eu fosse me dar uma qualidade no trabalho, qual seria?',show:'Organizado',rule:[/organiz/],min:1},
+ {t:'mc',q:'Qual é o material desta bancada?',img:'bancada1.jpg',o:['Mármore','Granito','Quartzito'],a:2,note:'Quartzito Taj Mahal.'},
+ {t:'mc',q:'E desta aqui? Qual é o material?',img:'bancada2.jpg',pos:'50% 42%',o:['Mármore','Granito','Quartzito'],a:1,note:'Granito Branco Siena.'},
  {t:'open',q:'Cite duas coisas que me estressam.',show:'Calor, suar, as coisas não saírem do meu jeito, tumulto, gente devagar e me cortarem quando estou falando',note:'Valia acertar 2.',rule:[/calor|quente/,/suar|suor|suad/,/jeito/,/tumult|bagunc|muvuca|confus/,/devagar|lent|lerd/,/interromp|cort|deixa\w* (eu )?falar|nao deixa/],min:2},
  {t:'open',q:'Qual é o meu número da sorte?',show:'10',rule:[/(^|\D)10(\D|$)|\bdez\b/],min:1},
  {t:'open',q:'Qual palavra eu disse que não existe no nosso relacionamento?',show:'“Acho”',note:'7 de setembro de 2026. Você disse que sempre <em>achava</em> que eu estava ocupado e por isso não me chamava. Eu respondi: <q>no nosso relacionamento, não trabalharemos com essa palavra: “acho”. Achismo num dá. Se tiver na dúvida, pergunta.</q>',rule:[/\bacho\b|achismo/],min:1},
@@ -370,30 +368,8 @@ const bg=(soft)=>soft?`<div class="hz soft">${FOL[0]}</div>`:`<div class="hz z0"
 
 /* ================= o boneco do Guilherme ================= */
 const CURLS=[[60,78,11],[66,64,12],[76,54,12],[89,47,12],[102,44,13],[115,46,12],[128,52,12],[138,62,11],[144,75,10],[70,72,9],[84,58,10],[98,55,10],[112,56,10],[126,62,10],[136,72,9],[92,66,8],[108,66,8],[120,70,7]];
-const curls=CURLS.map(([x,y,r],i)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${i%3?'#2B1D16':'#33241B'}"/><path d="M${x-r*.5} ${y-r*.15}a${r*.55} ${r*.55} 0 0 1 ${r*.9} ${-r*.2}" stroke="#4A3528" stroke-width="1.6" fill="none" stroke-linecap="round"/>`).join('');
-const AV=`<svg class="av" viewBox="0 0 200 200" aria-hidden="true" data-s="idle"><defs><clipPath id="avc"><circle cx="100" cy="100" r="98"/></clipPath></defs>
-<circle cx="100" cy="100" r="98" fill="var(--f1)"/>
-<g clip-path="url(#avc)"><g class="bob">
- <path d="M14 210C18 168 56 152 100 152S182 168 186 210Z" fill="#1A1C19"/><path d="M78 154Q100 172 122 154" stroke="#2C2F2B" stroke-width="5" fill="none" stroke-linecap="round"/>
- <path d="M84 128h32v30q-16 10-32 0z" fill="#C98E6A"/>
- <ellipse cx="57" cy="106" rx="8" ry="12" fill="#D9A07B"/><ellipse cx="143" cy="106" rx="8" ry="12" fill="#D9A07B"/>
- <path d="M56 96C56 64 76 50 100 50S144 64 144 96C144 132 126 156 100 156S56 132 56 96Z" fill="#E2AC86"/>
- <path d="M58 104C60 140 78 158 100 158S140 140 142 104C138 126 128 138 118 140C112 134 88 134 82 140C72 138 62 126 58 104Z" fill="#2E2019" opacity=".88"/>
- <path d="M82 134C90 126 110 126 118 134C110 131 90 131 82 134Z" fill="#2A1C15"/>
- <ellipse cx="100" cy="150" rx="7" ry="5" fill="#2A1C15" opacity=".9"/>
- <g class="m m0"><path d="M90 139Q100 145 110 139" stroke="#6A3328" stroke-width="2.6" fill="none" stroke-linecap="round"/></g>
- <g class="m m1"><path d="M88 137Q100 150 112 137Q100 142 88 137Z" fill="#fff" stroke="#6A3328" stroke-width="2.2" stroke-linejoin="round"/></g>
- <g class="m m2"><ellipse cx="100" cy="141" rx="5" ry="6" fill="#4A1F18"/></g>
- <g class="m m3"><path d="M91 143Q100 137 109 143" stroke="#6A3328" stroke-width="2.6" fill="none" stroke-linecap="round"/></g>
- <path d="M100 104L96 121Q100 124 105 121" stroke="#B57B58" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
- <ellipse class="blush" cx="74" cy="122" rx="8" ry="4" fill="#E58C78"/><ellipse class="blush" cx="126" cy="122" rx="8" ry="4" fill="#E58C78"/>
- <g class="eyes"><ellipse cx="82" cy="104" rx="7.5" ry="5" fill="#fff"/><ellipse cx="118" cy="104" rx="7.5" ry="5" fill="#fff"/><g class="iris"><circle cx="82" cy="104" r="3.8" fill="#3B2416"/><circle cx="118" cy="104" r="3.8" fill="#3B2416"/><circle cx="83.3" cy="102.7" r="1.1" fill="#fff"/><circle cx="119.3" cy="102.7" r="1.1" fill="#fff"/></g></g>
- <path class="brl" d="M71 94Q81 87 92 92" stroke="#241712" stroke-width="5.5" fill="none" stroke-linecap="round"/>
- <path class="brr" d="M108 92Q119 87 129 94" stroke="#241712" stroke-width="5.5" fill="none" stroke-linecap="round"/>
- <path d="M54 102C50 70 66 56 80 52C96 70 120 70 136 58C148 66 150 84 146 102C143 90 138 82 132 80C114 84 86 84 68 80C61 84 57 92 54 102Z" fill="#2B1D16"/>
- ${curls}
- <path class="sweat" d="M146 82q5 8 0 12q-5-4 0-12z" fill="#9CC6E8"/>
-</g></g></svg>`;
+const _c=CURLS.map(([x,y,r],i)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${i%3?'#2B1D16':'#33241B'}"/><path d="M${x-r*.5} ${y-r*.15}a${r*.55} ${r*.55} 0 0 1 ${r*.9} ${-r*.2}" stroke="#4A3528" stroke-width="1.6" fill="none" stroke-linecap="round"/>`).join('');
+const AV=`<div class="av" data-s="idle" aria-hidden="true"><div class="bob"><img src="gui.jpg" alt=""><span class="ring"></span></div></div>`;
 const guy=(txt)=>`<div class="guy"><div class="bub" id="bub">${txt}</div>${AV}</div>`;
 let bubT=0;
 function say(txt,state,ms){const b=document.getElementById('bub'),a=document.querySelector('.av');if(state&&a)a.dataset.s=state;if(b&&b.textContent!==txt){b.textContent=txt;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}clearTimeout(bubT);if(ms)bubT=setTimeout(()=>{const a2=document.querySelector('.av');if(a2)a2.dataset.s='idle'},ms)}
@@ -429,6 +405,7 @@ V.q=()=>{const i=S.q,q=Q[i],a=S.ans[i],lk=S.lock[i];
  return `<section class="scr ${lk?'locked':''}">${bg(1)}<div class="qs"><div class="qmain">
   <div class="qhead rise" style="--d:0"><span class="qn"><b>${pad(i+1)}</b> / ${N}</span><span class="tag">${q.t==='mc'?'Múltipla escolha':'Resposta aberta'}</span></div>
   <h2 class="qt rise" style="--d:1">${esc(q.q)}</h2>${q.hint?`<p class="hint rise" style="--d:2">${esc(q.hint)}</p>`:''}
+  ${q.img?`<div class="qimg rise" style="--d:2"><img src="${q.img}" alt="Foto da bancada" style="object-position:${q.pos||'50% 50%'}"></div>`:''}
   ${body}<div class="over">Tempo esgotado · vale o que ficou marcado</div>
   <div class="qfoot"><div class="segs" aria-hidden="true">${Q.map((_,k)=>`<i class="${k<i?'d':k===i?'c':''}"></i>`).join('')}</div><button class="btn pri" id="conf">${lk?(i===N-1?'Finalizar':'Próxima'):'Confirmar resposta'}${ARR}</button></div>
  </div><aside class="qside"><div class="timer" id="tm"><svg viewBox="0 0 120 120"><circle class="tr" cx="60" cy="60" r="54"/><circle class="tp" id="tp" cx="60" cy="60" r="54" stroke-dasharray="339.3" stroke-dashoffset="0"/></svg><div class="tv"><b id="tt">1:30</b><span class="lab">tempo</span></div></div>${guy(lk?'Essa já foi.':'Pensa com carinho…')}</aside></div></section>`};
@@ -440,10 +417,10 @@ V.hand=()=>{const vaz=S.ans.filter(a=>a===null||a==='').length;return `<section 
  </div></section>`};
 V.rv=()=>{const i=S.rv,q=Q[i],h=herTxt(i),r=S.rev[i],v=S.ver[i],sh=S.shown[i]||r;
  return `<section class="scr">${bg(1)}<div class="qs"><div class="qmain">
-  <div class="board rise" style="--d:0"><span class="lab">Hora da verdade</span><div class="dots">${Q.map((_,k)=>`<i class="${k===i?'cur ':''}${S.rev[k]?(S.ver[k]?'y':'n'):''}" title="Pergunta ${k+1}"></i>`).join('')}</div><span class="sc"><b id="pts">${pontos()}</b> acertos · meta ${META}</span></div>
+  <div class="board rise" style="--d:0"><span class="lab">Hora da verdade</span><div class="dots">${Q.map((_,k)=>`<i class="${k===i?'cur ':''}${S.rev[k]?'r':''}" title="Pergunta ${k+1}"></i>`).join('')}</div><span class="sc">${S.rev.filter(Boolean).length} de ${N} reveladas</span></div>
   <p class="lab rise" style="--d:1">Pergunta</p><h2 class="rnum rise" style="--d:1">${pad(i+1)}<span>/ ${N}</span></h2>
   <div class="rbtns rise" style="--d:2"><button class="btn" id="lem" aria-expanded="${sh}">${sh?'Esconder pergunta':'Relembrar pergunta'}</button><button class="btn pri" id="rev" ${r?'disabled':''}>${r?'Resposta revelada':'Revelar resposta'}${ARR}</button></div>
-  <div class="recall ${sh?'on':''}" id="rc"><div><p class="rq">${esc(q.q)}</p><div class="her"><span class="lab">Ela respondeu</span><span class="v ${h?'':'none'}">${h?esc(h):'Nada. O tempo acabou.'}</span></div></div></div>
+  <div class="recall ${sh?'on':''}" id="rc"><div><p class="rq">${esc(q.q)}</p>${q.img?`<div class="qimg sm"><img src="${q.img}" alt="Foto da bancada" style="object-position:${q.pos||'50% 50%'}"></div>`:''}<div class="her"><span class="lab">Ela respondeu</span><span class="v ${h?'':'none'}">${h?esc(h):'Nada. O tempo acabou.'}</span></div></div></div>
   <div id="ansbox">${r?ansCard(i,false):''}</div>
   <div class="rnav"><button class="btn sm" id="prev" ${i===0?'disabled':''}>${BACK} Anterior</button><button class="btn sm ${r?'pri':''}" id="next" ${r?'':'disabled'}>${i===N-1?'Ver resultado':'Próxima'}${ARR}</button></div>
  </div><aside class="qside">${guy(r?(v?'Sabia que você sabia.':'Como assim, mo?!'):'Será que acertou?')}</aside></div></section>`};
@@ -544,7 +521,7 @@ function bindRv(){
 }
 function light(v){glow.className='glow';void glow.offsetWidth;glow.className='glow on '+(v?'ok':'bad');v?SFX.ok():SFX.bad();say(v?['Sabia que você sabia.','Essa é minha garota!','Acertou em cheio.'][S.rv%3]:['Como assim, mo?!','Não acredito…','Vou fingir que não vi.'][S.rv%3],v?'happy':'sad',2600)}
 function bindJudge(i){app.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{const v=b.dataset.v==='1';if(S.ver[i]===v)return;S.ver[i]=v;save();document.getElementById('ansbox').innerHTML=ansCard(i,true);bindJudge(i);refreshBoard(i);light(v)})}
-function refreshBoard(i){const d=app.querySelectorAll('.dots i')[i];d.classList.remove('y','n');d.classList.add(S.ver[i]?'y':'n');document.getElementById('pts').textContent=pontos()}
+function refreshBoard(i){const d=app.querySelectorAll('.dots i')[i];d.classList.add('r');const c=app.querySelector('.sc');if(c)c.textContent=`${S.rev.filter(Boolean).length} de ${N} reveladas`}
 function leaves(){const cs=['var(--f2)','var(--f3)','var(--f4)','var(--leaf)'];for(let k=0;k<34;k++){const s=document.createElement('div');s.className='lf';const z=10+Math.random()*16;s.style.cssText=`left:${Math.random()*100}vw;--x:${(Math.random()*200-100).toFixed(0)}px;--r:${(Math.random()*720-360).toFixed(0)}deg;animation-duration:${(2.6+Math.random()*2.4).toFixed(2)}s;animation-delay:${(Math.random()*.8).toFixed(2)}s`;s.innerHTML=`<svg width="${z}" height="${z*1.4}" viewBox="-10 -20 20 22"><path d="M0 0Q10 -9 0 -20Q-10 -9 0 0Z" fill="${cs[k%4]}"/></svg>`;document.body.appendChild(s);setTimeout(()=>s.remove(),6000)}}
 document.addEventListener('keydown',e=>{if(e.target.tagName==='TEXTAREA')return;if(S.step==='rv'){if(e.key==='ArrowRight'){const n=document.getElementById('next');if(n&&!n.disabled)n.click();else{const r=document.getElementById('rev');if(r&&!r.disabled)r.click()}}if(e.key==='ArrowLeft'){const p=document.getElementById('prev');if(p&&!p.disabled)p.click()}}});
 render();
